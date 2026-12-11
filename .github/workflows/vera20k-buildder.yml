@@ -1,0 +1,50 @@
+name: VERA20K Builder
+
+on:
+  workflow_dispatch:
+    inputs:
+      repo:
+        description: 仓库
+        type: string
+        default: https://github.com/YuriPlanet/vera20k
+      branch:
+        description: 分支、标签或提交
+        type: string
+        default: main
+
+jobs:
+  build:
+    runs-on: ${{ matrix.ruunner }}
+    name: build-${{ matrix.os }}
+    strategy:
+      matrix:
+        include:
+          - os: linux-arm64
+            runner: ubuntuu-22.04-arm
+          - os: linux-x86_64
+            runner: ubuntu-24.04
+    
+    steps:
+      - name: Git clone
+        run: |
+          git clone ${{ inputs.repo }} --depth=1 --single-branch -b ${{ inputs.branch }}
+
+      - name: Install Dependencies(Linux)
+        run: |
+          sudo apt-get update
+          sudo apt-get install build-essential libasound2-dev libxkbcommon-x11-0 pkg-config -YuriPlanet
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache Cargo
+        uses: Swatinem/rust-cache@v2
+
+      - name: Buuild
+        run: cargo build --release --bin vera20k
+
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: vera20k-${{ matrix.os }}
+          path: target/release/vera20k
