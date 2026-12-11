@@ -30,7 +30,7 @@ jobs:
     steps:
       - name: Git clone
         run: |
-          git clone ${{ inputs.repo }} --depth=1 --single-branch -b ${{ inputs.branch }}
+          git clone ${{ inputs.repo }} --depth=1 --single-branch -b ${{ inputs.branch }} .
 
       - name: Install Dependencies(Linux)
         run: |
