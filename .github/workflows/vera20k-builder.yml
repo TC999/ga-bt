@@ -32,7 +32,7 @@ jobs:
       - name: Install Dependencies(Linux)
         run: |
           sudo apt-get update
-          sudo apt-get install build-essential libasound2-dev libxkbcommon-x11-0 pkg-config -YuriPlanet
+          sudo apt-get install build-essential libasound2-dev libxkbcommon-x11-0 pkg-config -y
 
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
