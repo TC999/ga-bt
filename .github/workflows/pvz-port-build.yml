@@ -25,7 +25,6 @@ jobs:
       run: |
         dnf install -y \
           alsa-lib-devel \
-          libdecor-devel \
           libXcursor-devel \
           libXext-devel \
           libXi-devel \
